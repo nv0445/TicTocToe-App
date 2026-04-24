@@ -1,20 +1,26 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 int main() {
-    char board[3][3];
-    int i, j;
+    int toss;
+    char player1, player2;
 
-    for(i=0; i<3; i++) {
-        for(j=0; j<3; j++) {
-            board[i][j] = '-';
-        }
-    }
+    srand(time(0));      // random seed
+    toss = rand() % 2;  // 0 or 1
 
-    for(i=0; i<3; i++) {
-        for(j=0; j<3; j++) {
-            printf("%c ", board[i][j]);
-        }
-        printf("\n");
+    if(toss == 0) {
+        player1 = 'X';
+        player2 = 'O';
+        printf("Player 1 wins toss and starts first\n");
+        printf("Player 1 = %c\n", player1);
+        printf("Player 2 = %c\n", player2);
+    } else {
+        player1 = 'O';
+        player2 = 'X';
+        printf("Player 2 wins toss and starts first\n");
+        printf("Player 1 = %c\n", player1);
+        printf("Player 2 = %c\n", player2);
     }
 
     return 0;
